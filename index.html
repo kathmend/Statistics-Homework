@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,6 +8,83 @@
   <link rel="stylesheet" href="style.css">
 
   <style>
+    /* Header navigation */
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .hw-dropdown {
+      position: relative;
+    }
+
+    .hw-dropdown summary {
+      cursor: pointer;
+      list-style: none;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .hw-dropdown summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .hw-dropdown summary::after {
+      content: " ▾";
+      margin-left: 4px;
+    }
+
+    .hw-dropdown[open] summary::after {
+      content: " ▴";
+    }
+
+    .hw-menu {
+      position: absolute;
+      top: calc(100% + 15px);
+      right: 0;
+      width: 190px;
+      max-height: 65vh;
+      overflow-y: auto;
+      padding: 8px;
+      background: white;
+      border: 1px solid #dce3e8;
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      z-index: 1000;
+    }
+
+    .hw-menu a {
+      display: block;
+      padding: 10px 14px;
+      color: #45667e !important;
+      font-size: 14px;
+      text-decoration: none;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    .hw-menu a:hover {
+      background: #edf2f6;
+      color: #344e63 !important;
+    }
+
+    /* Homework index */
+
+    .index-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .assignment-count {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
     .home-list {
       display: grid;
       gap: 14px;
@@ -47,6 +125,20 @@
     }
 
     @media (max-width: 600px) {
+      .top-inner {
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .main-nav {
+        gap: 15px;
+      }
+
+      .hw-menu {
+        right: 0;
+        width: 175px;
+      }
+
       .home-item {
         align-items: flex-start;
         flex-direction: column;
@@ -61,17 +153,25 @@
     <div class="wrap top-inner">
       <div class="brand">Statistics – Homeworks</div>
 
-      <nav>
+      <nav class="main-nav" aria-label="Main navigation">
         <a href="index.html">Home</a>
-        <a href="Homework1/index.html">Homework 1</a>
-        <a href="Homework2/index.html">Homework 2</a>
-        <a href="Homework3/index.html">Homework 3</a>
-        <a href="Homework4/index.html">Homework 4</a>
-        <a href="Homework5/index.html">Homework 5</a>
-        <a href="Homework6/index.html">Homework 6</a>
-        <a href="Homework7/index.html">Homework 7</a>
-        <a href="Homework8/index.html">Homework 8</a>
-        <a href="Homework9/index.html">Homework 9</a>
+
+        <details class="hw-dropdown" id="hwDropdown">
+          <summary>Homeworks</summary>
+
+          <div class="hw-menu">
+            <a href="Homework1/index.html">Homework 1</a>
+            <a href="Homework2/index.html">Homework 2</a>
+            <a href="Homework3/index.html">Homework 3</a>
+            <a href="Homework4/index.html">Homework 4</a>
+            <a href="Homework5/index.html">Homework 5</a>
+            <a href="Homework6/index.html">Homework 6</a>
+            <a href="Homework7/index.html">Homework 7</a>
+            <a href="Homework8/index.html">Homework 8</a>
+            <a href="Homework9/index.html">Homework 9</a>
+            <a href="Homework10/index.html">Homework 10</a>
+          </div>
+        </details>
       </nav>
     </div>
   </header>
@@ -88,7 +188,10 @@
     </section>
 
     <section>
-      <h2>Homework index</h2>
+      <div class="index-heading">
+        <h2>Homework index</h2>
+        <span class="assignment-count">10 assignments</span>
+      </div>
 
       <div class="home-list">
 
@@ -230,6 +333,24 @@
           </a>
         </article>
 
+        <article class="card home-item">
+          <div>
+            <h2>Homework 10</h2>
+            <p>
+              Poisson Processes and Quadratic Regression:
+              arrival and interarrival time distributions,
+              exponential and Gamma distributions,
+              polynomial least squares, Pearson correlation,
+              coefficient of determination and adjusted R²,
+              with web server and vehicle braking experiments.
+            </p>
+          </div>
+
+          <a href="Homework10/index.html">
+            Open Homework 10 →
+          </a>
+        </article>
+
       </div>
     </section>
 
@@ -241,5 +362,29 @@
     </div>
   </footer>
 
+  <script>
+    const dropdown = document.getElementById("hwDropdown");
+
+    document.addEventListener("click", function (event) {
+      if (!dropdown.contains(event.target)) {
+        dropdown.removeAttribute("open");
+      }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && dropdown.open) {
+        dropdown.removeAttribute("open");
+        dropdown.querySelector("summary").focus();
+      }
+    });
+
+    dropdown.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        dropdown.removeAttribute("open");
+      });
+    });
+  </script>
+
 </body>
 </html>
+
